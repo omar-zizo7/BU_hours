@@ -1,0 +1,83 @@
+═══════════════════════════════════════════════════════════
+  دليل تثبيت Java و Maven - خطوات بسيطة
+═══════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────┐
+│  الطريقة الأسهل: Chocolatey (مُوصى به!)                  │
+└─────────────────────────────────────────────────────────┘
+
+1. افتح PowerShell كـ Administrator:
+   - اضغط Win + X
+   - اختر "Terminal (Admin)" أو "PowerShell (Admin)"
+
+2. انسخ والصق هذا الأمر (لتثبيت Chocolatey):
+   
+   Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.ServicePointManager]::SecurityProtocol -bor 3072; iex ((New-Object System.Net.WebClient).DownloadString('https://community.chocolatey.org/install.ps1'))
+
+3. اضغط Enter وانتظر
+
+4. أعد تشغيل PowerShell
+
+5. في PowerShell (Admin)، انسخ والصق:
+   
+   choco install openjdk17 maven -y
+
+6. انتظر حتى ينتهي (5-10 دقائق)
+
+7. أعد فتح Terminal
+
+8. تحقق:
+   java -version
+   mvn -version
+
+9. شغّل: backend/QUICK_START.bat
+
+═══════════════════════════════════════════════════════════
+
+┌─────────────────────────────────────────────────────────┐
+│  الطريقة اليدوية (بدون Chocolatey)                      │
+└─────────────────────────────────────────────────────────┘
+
+┌─ تثبيت Java ───────────────────────────────────────────┐
+
+1. افتح: https://adoptium.net/
+2. اختر: Version 17, Windows, x64
+3. اضغط "Download JDK"
+4. شغّل الملف المحمّل
+5. اضغط Next → Next → Install
+6. ✅ تأكد من تحديد "Add to PATH"
+7. اضغط Close
+
+التحقق:
+   java -version
+
+┌─ تثبيت Maven ───────────────────────────────────────────┐
+
+1. افتح: https://maven.apache.org/download.cgi
+2. حمّل: apache-maven-3.9.x-bin.zip
+3. فك الضغط في: C:\Program Files\Apache\
+4. المسار يجب أن يكون: C:\Program Files\Apache\apache-maven-3.9.x
+
+5. إضافة إلى PATH:
+   - اضغط Win + R
+   - اكتب: sysdm.cpl
+   - Advanced → Environment Variables
+   - اختر "Path" → Edit → New
+   - أضف: C:\Program Files\Apache\apache-maven-3.9.x\bin
+   - OK في جميع النوافذ
+
+6. أعد فتح Terminal
+
+التحقق:
+   mvn -version
+
+═══════════════════════════════════════════════════════════
+
+بعد التثبيت:
+1. أعد فتح Terminal
+2. cd backend
+3. QUICK_START.bat
+
+═══════════════════════════════════════════════════════════
+
+
